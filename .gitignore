@@ -1,0 +1,33 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+
+# Keep example environment template
+!.env.example
+
+# Workspace repositories
+agent-service/workspace/*
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+
+# React / Node
+node_modules/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

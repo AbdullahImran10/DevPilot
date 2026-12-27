@@ -1,3 +1,4 @@
+
 import os
 
 from dotenv import load_dotenv
@@ -30,14 +31,24 @@ agent = create_agent(
     system_prompt=SYSTEM_PROMPT
 )
 
+# Conversation history
+conversation = []
+
 
 def chat(message: str) -> str:
 
-    result = agent.invoke({
-        "messages": [
-            {"role": "user", "content": message}
-        ]
+    conversation.append({
+        "role": "user",
+        "content": message
     })
+
+    result = agent.invoke({
+        "messages": conversation
+    })
+
+    # Preserve the complete conversation
+    conversation.clear()
+    conversation.extend(result["messages"])
 
     return result["messages"][-1].content
 
